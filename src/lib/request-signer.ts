@@ -101,15 +101,12 @@ export const REQUEST_SIG_HEADER = SIGNATURE_HEADER
 /** Replay window (ms). Exported for documentation / observability. */
 export const REQUEST_SIG_MAX_AGE_MS = MAX_AGE_MS
 
-/** Allowed future clock skew (ms). Exported for documentation / observability. */
-export const REQUEST_SIG_CLOCK_SKEW_MS = CLOCK_SKEW_MS
-
 /**
  * Tagged result of `verifyRequestSignature`. The `reason` field on the
  * failure branch lets the caller map each failure mode to a distinct
  * 403 message (missing / malformed / expired / invalid).
  */
-export type SignatureVerifyResult =
+type SignatureVerifyResult =
   | { ok: true }
   | { ok: false; reason: "missing" | "malformed" | "expired" | "invalid" }
 

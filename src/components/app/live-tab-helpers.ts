@@ -32,7 +32,7 @@ export interface ActiveSession {
 }
 
 /** Cursor colours cycle through this palette by index. */
-export const CURSOR_COLORS = [
+const CURSOR_COLORS = [
   "#10b981",
   "#f59e0b",
   "#ec4899",
@@ -43,7 +43,7 @@ export const CURSOR_COLORS = [
 ] as const
 
 /** Pages the simulated ghosts roam between. */
-export const SIM_PAGES = ["/", "/pricing", "/features", "/blog", "/signup"] as const
+const SIM_PAGES = ["/", "/pricing", "/features", "/blog", "/signup"] as const
 
 /** Click ripple lifetime in ms. */
 export const CLICK_RIPPLE_MS = 800
@@ -52,18 +52,18 @@ export const CLICK_RIPPLE_MS = 800
 // Socket payload types
 // ---------------------------------------------------------------------------
 
-export interface SessionJoinMsg {
+interface SessionJoinMsg {
   sessionId: string
   visitorId: string
   url: string
 }
 
-export interface LiveEventMsg {
+interface LiveEventMsg {
   sessionId: string
   ev: { type: string; x: number; y: number; scrollY: number; pageUrl: string }
 }
 
-export interface CursorSnapshotItem {
+interface CursorSnapshotItem {
   sessionId: string
   lastX: number
   lastY: number

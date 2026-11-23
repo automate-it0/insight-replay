@@ -35,7 +35,7 @@ import { cacheGet, cacheSet, cacheDelete } from "@/lib/cache"
 // 4 leading zero hex chars = 16 zero bits. Expected attempts ≈ 2^16 = 65 536.
 // Tuned so a modern CPU pays ~100 ms per attempt — slows brute force ~100x
 // without making legitimate login perceptibly slower.
-export const POW_DIFFICULTY = 4
+const POW_DIFFICULTY = 4
 
 // Challenges are valid for 60 s. Long enough for a legit user's browser to
 // solve (~100 ms) + account for slow connections; short enough that a
@@ -48,7 +48,7 @@ export const POW_TTL_MS = 60_000
 // enough — but we leave headroom for decimal-style counters up to ~10^12.
 const MAX_NONCE_LENGTH = 64
 
-export interface PoWChallenge {
+interface PoWChallenge {
   /** Random 32-char hex string (128 bits) the client must hash with a nonce. */
   challenge: string
   /** Number of leading zero hex chars the SHA-256 hash must start with. */
@@ -138,21 +138,6 @@ export function consumePoWChallenge(
     return { valid: true, difficulty: entry.difficulty }
   } catch {
     return { valid: false }
-  }
-}
-
-/**
- * Best-effort deletion of a challenge from the cache. Idempotent. Used to
- * invalidate a challenge explicitly without consuming it (e.g. on a successful
- * login, although `consumePoWChallenge` already handles this — exported for
- * test hooks and future use).
- */
-export function deletePoWChallenge(challenge: string): void {
-  try {
-    if (!challenge) return
-    cacheDelete(powCacheKey(challenge))
-  } catch {
-    // ignore — best-effort
   }
 }
 

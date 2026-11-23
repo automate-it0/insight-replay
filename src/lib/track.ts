@@ -34,7 +34,7 @@ export interface TrackEventInput {
   data?: Record<string, unknown>
 }
 
-export interface IngestPayload {
+interface IngestPayload {
   projectId: string
   visitorId: string
   sessionId?: string

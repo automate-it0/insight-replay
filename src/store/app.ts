@@ -1,7 +1,7 @@
 import { create } from "zustand"
 
-export type View = "dashboard" | "project"
-export type Tab =
+type View = "dashboard" | "project"
+type Tab =
   | "overview"
   | "dashboards"
   | "recordings"
@@ -17,7 +17,7 @@ export type Tab =
   | "insights"
   | "errors"
   | "settings"
-export type Range = "1" | "7" | "30"
+type Range = "1" | "7" | "30"
 
 export interface Filters {
   device?: string

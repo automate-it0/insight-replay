@@ -79,10 +79,6 @@ my-project/
 │   ├── store/
 │   │   └── app.ts                  # Zustand store: view, activeProjectId, tab, range, filters.
 │   │
-│   ├── hooks/
-│   │   ├── use-mobile.ts           # useIsMobile() (shadcn helper).
-│   │   └── use-toast.ts            # useToast() (shadcn helper).
-│   │
 │   └── middleware.ts               # Edge middleware: rate-limit /api/track/events + stamp x-request-id.
 │
 ├── mini-services/

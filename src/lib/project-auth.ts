@@ -49,19 +49,19 @@ import { db } from "@/lib/db"
 import { getSession, type SessionUser } from "@/lib/session"
 import { NextResponse } from "next/server"
 
-export type VerifyProjectAccessOk = {
+type VerifyProjectAccessOk = {
   session: SessionUser
   project: { id: string; name: string; siteUrl: string; trackingId: string; createdAt: Date }
   error: null
 }
 
-export type VerifyProjectAccessErr = {
+type VerifyProjectAccessErr = {
   session: null
   project: null
   error: NextResponse
 }
 
-export type VerifyProjectAccessResult = VerifyProjectAccessOk | VerifyProjectAccessErr
+type VerifyProjectAccessResult = VerifyProjectAccessOk | VerifyProjectAccessErr
 
 /**
  * Verify that the caller is authenticated AND that `projectId` refers to a

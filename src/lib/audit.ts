@@ -50,7 +50,7 @@ const AUDIT_LOG_PATH = join(process.cwd(), "logs", "audit.jsonl");
 /** Sentinel `__prev_hash` for the first entry in a chain (or after a corrupted tail). */
 const GENESIS_HASH = "genesis";
 
-export interface AuditEntry {
+interface AuditEntry {
   timestamp: string;
   action: string;
   projectId?: string | undefined;
@@ -72,17 +72,8 @@ export interface AuditEntry {
   __hash?: string;
 }
 
-/**
- * An `AuditEntry` augmented with a tamper flag. Produced by
- * `verifyAuditChain()`. `__tampered === true` means the recomputed hash did
- * not match the stored `__hash` (or the entry was structurally malformed).
- */
-export interface VerifiedAuditEntry extends AuditEntry {
-  __tampered: boolean;
-}
-
 /** Result of running `verifyAuditIntegrity()` over the entire audit log file. */
-export interface IntegrityReport {
+interface IntegrityReport {
   /** True iff every chained entry's hash recomputes correctly AND prev_hash continuity holds. */
   valid: boolean;
   /** 1-indexed line number where the chain first broke (only set when `valid === false`). */
@@ -94,7 +85,7 @@ export interface IntegrityReport {
 }
 
 /** Summary statistics for the audit log, used by monitoring / admin dashboards. */
-export interface AuditStats {
+interface AuditStats {
   totalEntries: number;
   firstTimestamp: string | null;
   lastTimestamp: string | null;

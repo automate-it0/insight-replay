@@ -34,7 +34,6 @@ import {
   randomBytes,
   createHash,
   scryptSync,
-  timingSafeEqual,
 } from "crypto"
 
 const ALGORITHM = "aes-256-gcm"
@@ -64,8 +63,7 @@ const AUTH_TAG_LENGTH = 16
 // `validateSecretStrength` is defined further down in this same file —
 // function declarations are hoisted in JS/TS, so calling it from this
 // early-executing resolver is safe. Keeping the helper where it is
-// (next to `generateSecret` which also calls it) preserves the
-// "secret-strength utilities" locality.
+// preserves the "secret-strength utilities" locality.
 const ENCRYPTION_KEY = resolveEncryptionKey()
 
 /**
@@ -190,29 +188,6 @@ export function validateSecretStrength(secret: string): {
 }
 
 /**
- * Generate a cryptographically secure random secret guaranteed to pass
- * validateSecretStrength(). Uses base64url, retrying (max 10 attempts)
- * until the output contains at least one of each required character
- * class. 32 bytes by default → ~43 chars.
- *
- * The retry is necessary because base64url's only "special" characters
- * are `-` and `_` (2 of 64 alphabet entries), so a 43-char string has
- * roughly a 26% chance of containing neither — without the retry loop,
- * ~1 in 4 generated secrets would fail our own validator.
- *
- * The fallback (probability < 1e-6 after 10 attempts) appends a
- * guaranteed-mix suffix so the function NEVER returns an invalid secret.
- */
-export function generateSecret(length = 32): string {
-  for (let i = 0; i < 10; i++) {
-    const candidate = randomBytes(length).toString("base64url")
-    if (validateSecretStrength(candidate).valid) return candidate
-  }
-  // Fallback (vanishingly unlikely): append a guaranteed-mix suffix.
-  return randomBytes(length).toString("base64url") + "-Aa1!"
-}
-
-/**
  * Hash a value with SHA-256 (for fingerprinting, NOT for passwords).
  * Use this when you need a stable, deterministic identifier for a
  * value (e.g.Visitor fingerprinting, dedup keys) without storing the
@@ -223,19 +198,4 @@ export function generateSecret(length = 32): string {
  */
 export function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex")
-}
-
-/**
- * Constant-time string comparison. Use this for comparing secrets,
- * tokens, or hashes where a timing side-channel could leak info about
- * the expected value. Returns true if equal, false otherwise.
- *
- * Falls back to plain === if lengths differ (no secret info leaked by
- * length difference in practice for randomly-generated secrets).
- */
-export function constantTimeEqual(a: string, b: string): boolean {
-  const bufA = Buffer.from(a, "utf8")
-  const bufB = Buffer.from(b, "utf8")
-  if (bufA.length !== bufB.length) return false
-  return timingSafeEqual(bufA, bufB)
 }

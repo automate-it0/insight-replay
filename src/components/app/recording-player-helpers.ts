@@ -51,7 +51,7 @@ export interface InsightRow {
   timestamp: string
 }
 
-export interface Ripple {
+interface Ripple {
   x: number
   y: number
   age: number
@@ -73,7 +73,7 @@ export interface ReplayState {
   pages: PageInfo[]
 }
 
-export const EMPTY_REPLAY_STATE: ReplayState = {
+const EMPTY_REPLAY_STATE: ReplayState = {
   pageUrl: "/",
   scrollY: 0,
   x: 0,
@@ -86,7 +86,7 @@ export const EMPTY_REPLAY_STATE: ReplayState = {
  * Click ripples: any click event whose age (currentTime - event.t) is in
  * [0, 600] ms. Rage/dead-click flags are forwarded from the event payload.
  */
-export function computeRipples(events: EventRow[], currentTime: number): Ripple[] {
+function computeRipples(events: EventRow[], currentTime: number): Ripple[] {
   const ripples: Ripple[] = []
   for (const e of events) {
     if (e.t > currentTime) break // events are t-asc — nothing later can be in range
@@ -109,7 +109,7 @@ export function computeRipples(events: EventRow[], currentTime: number): Ripple[
  * Distinct page-view sequence up to `currentTime`, preserving first-seen order.
  * Used by the Info tab's "Pages visited" list.
  */
-export function extractPages(events: EventRow[], currentTime: number): PageInfo[] {
+function extractPages(events: EventRow[], currentTime: number): PageInfo[] {
   const seen = new Set<string>()
   const unique: PageInfo[] = []
   for (const e of events) {

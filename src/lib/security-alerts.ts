@@ -142,24 +142,6 @@ function rateLimited(): boolean {
   }
 }
 
-/**
- * Exposed for tests / observability — returns the current count of alerts
- * recorded in the rolling 1-minute window. Not part of the public call-site
- * API; only used by tests to assert the rate-limit behavior.
- */
-export function _securityAlertsInLastMinute(): number {
-  try {
-    const now = Date.now()
-    let n = 0
-    for (const ts of alertTimestamps) {
-      if (now - ts <= RATE_LIMIT_WINDOW_MS) n++
-    }
-    return n
-  } catch {
-    return 0
-  }
-}
-
 // ─── Payload builders ───────────────────────────────────────────────────
 
 interface AlertContent {

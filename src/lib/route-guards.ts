@@ -115,7 +115,7 @@ import type { SessionUser } from "@/lib/session"
  * when `validateApiKey` was called and matched, null when key validation was
  * skipped (e.g. dev mode OR `enforceApiKey: "never"`).
  */
-export type RequireProjectAccessOk = {
+type RequireProjectAccessOk = {
   session: SessionUser
   project: {
     id: string
@@ -134,14 +134,14 @@ export type RequireProjectAccessOk = {
  * produced: 401 for missing session, 404 for unknown project, 401 for
  * invalid API key, optionally with extra headers via `unauthorizedHeaders`).
  */
-export type RequireProjectAccessErr = {
+type RequireProjectAccessErr = {
   session: null
   project: null
   keyId: null
   error: NextResponse
 }
 
-export type RequireProjectAccessResult =
+type RequireProjectAccessResult =
   | RequireProjectAccessOk
   | RequireProjectAccessErr
 
@@ -149,9 +149,9 @@ export type RequireProjectAccessResult =
  * When to require a valid API key in addition to the session cookie. See the
  * file header for the full rationale per mode.
  */
-export type ApiKeyEnforcement = "production-only" | "always" | "never"
+type ApiKeyEnforcement = "production-only" | "always" | "never"
 
-export interface RequireProjectAccessOptions {
+interface RequireProjectAccessOptions {
   /**
    * When to require a valid API key. Defaults to `"production-only"` —
    * `validateApiKey` is consulted only when `shouldEnforceApiKeyAuth()`

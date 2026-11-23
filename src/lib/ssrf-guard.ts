@@ -118,7 +118,7 @@ function isPrivateIPv4(ip: string): boolean {
   return false
 }
 
-export type UrlValidation =
+type UrlValidation =
   | { ok: true; url: URL }
   | { ok: false; reason: string }
 

@@ -6,9 +6,9 @@ import { appendFileSync, existsSync, mkdirSync } from "fs"
 import { join } from "path"
 
 // ─── Structured Logger ────────────────────────────────────────────────
-export type LogLevel = "error" | "warn" | "info" | "debug"
+type LogLevel = "error" | "warn" | "info" | "debug"
 
-export interface LogEntry {
+interface LogEntry {
   ts: string
   level: LogLevel
   event: string
@@ -218,7 +218,7 @@ export function snapshotMetrics() {
 //   - This mirrors the OWASP A05/A09 guidance and the regression contract
 //     pinned by tests/security/information-leakage.test.ts (L1+L2: no
 //     Prisma/SQLite/better-sqlite3 / `file:line` / stack fragments).
-export interface HealthCheck {
+interface HealthCheck {
   name: string
   status: "ok" | "degraded" | "down"
   latencyMs?: number

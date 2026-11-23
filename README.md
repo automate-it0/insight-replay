@@ -324,7 +324,7 @@ insight-replay/
 │   │   ├── admin-radar.ts / device-fp.ts / project-auth.ts
 │   │   ├── api-response.ts / api.ts / validate.ts / validation.ts
 │   │   ├── constants.ts / crypto.ts / startup.ts / utils.ts
-│   ├── hooks/                          # use-toast.ts, use-mobile.ts
+│   ├── (hooks/ removed in r11 — unused shadcn scaffold hooks)
 │   ├── store/app.ts                    # Zustand global UI store
 │   ├── middleware.ts                   # edge rate limiting + request-id stamping
 │   ├── instrumentation.ts              # OpenTelemetry hook

@@ -203,12 +203,6 @@ function getSuperAdminIds(): string[] {
   return cachedSuperAdminIds
 }
 
-// Exposed only for tests / health endpoint to surface "is the allowlist
-// configured?" without re-reading the env var.
-export function __isAllowlistConfiguredForTests(): boolean {
-  return getSuperAdminIds().length > 0
-}
-
 // ─── Helpers ────────────────────────────────────────────────────────────
 
 /**
@@ -777,25 +771,5 @@ export function startAdminRadar(): void {
     radarState.interval = handle
   } catch {
     // never throw on background-task setup
-  }
-}
-
-/**
- * Read-only snapshot of the radar's current state — useful for
- * `/api/security/health` and admin tooling. Never throws.
- */
-export function getRadarStatus(): {
-  running: boolean
-  lastScanAt: number | null
-  lastScanResult: "ok" | "unauthorized-admin" | "error" | null
-} {
-  try {
-    return {
-      running: radarState.running,
-      lastScanAt: radarState.lastScanAt,
-      lastScanResult: radarState.lastScanResult,
-    }
-  } catch {
-    return { running: false, lastScanAt: null, lastScanResult: null }
   }
 }

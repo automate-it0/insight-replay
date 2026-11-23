@@ -219,9 +219,3 @@ export function fmtNumber(n: number) {
   if (n >= 1_000) return (n / 1_000).toFixed(1) + "k"
   return String(n)
 }
-
-export function deviceIcon(d: string) {
-  if (d === "mobile") return "Smartphone"
-  if (d === "tablet") return "Tablet"
-  return "Monitor"
-}

@@ -624,14 +624,3 @@ export async function clearSession(): Promise<void> {
   const cookieStore = await cookies()
   cookieStore.delete(SESSION_COOKIE_NAME)
 }
-
-/**
- * Require an authenticated session. Returns the session user on success;
- * throws `new Error("UNAUTHORIZED")` on missing/invalid session. Route
- * handlers should catch this and return a 401 response.
- */
-export async function requireAuth(): Promise<SessionUser> {
-  const session = await getSession()
-  if (!session) throw new Error("UNAUTHORIZED")
-  return session
-}
